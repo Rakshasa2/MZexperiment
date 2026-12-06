@@ -22,23 +22,7 @@
 
 ---
 
-## 2. Структура репозитория
-MZexperiment/
-├── output_data/ # результаты прогонов, веса, метаданные, диагностика
-│ ├── final_results_run_*.csv # покартные результаты основного прогона
-│ ├── cnn_weights_run_*.pth # веса обученной модели
-│ ├── metadata_run_*.json # конфигурация, окружение, map_registry
-│ ├── diagnostics_run_*.csv # freq_over, freq_under, MAE
-│ └── control_results_ctrl_*.json # результаты контрольного эксперимента
-├── experiment.ipynb # ОСНОВНОЙ эксперимент (генерация → обучение → тесты)
-├── control_experiment.py # КОНТРОЛЬНЫЙ эксперимент (A*-Table, без переобучения)
-├── experiment_results.png # сводный график (регенерировать из актуальных данных!)
-├── .gitignore
-└── README.md
-
----
-
-## 3. `experiment.ipynb` — основной эксперимент
+## 2. `experiment.ipynb` — основной эксперимент
 
 **Назначение:** полный цикл: генерация карт → обучение единой CNN → тестирование с тремя руками сравнения → диагностика эвристики → сохранение артефактов.
 
@@ -59,7 +43,7 @@ MZexperiment/
 
 ---
 
-## 4. `control_experiment.ipynb` — контроль эксперимента
+## 3. `control_experiment.ipynb` — контрольный эксперемент A-Table*
 
 **Назначение:** разделение влияния качества эвристики и стоимости её вычисления. **Не требует переобучения** — использует веса из основного прогона.
 
@@ -77,7 +61,7 @@ MZexperiment/
 Результаты сохраняются в output_data/control_results_ctrl_*.json.
 
 ---
-## 5. Результаты
+## 4. Результаты
 
 **Актуальные данные:** серия `run_20261123_120523` (основной) и `ctrl_20261206_110827` (контроль).
 
@@ -146,7 +130,7 @@ MZexperiment/
 
 ---
 
-## 6. Как запустить
+## 5. Как запустить
 
 ### Требования
 - Python 3.13+
@@ -165,7 +149,7 @@ pip install torch numpy scipy tqdm matplotlib jupyter
 
 ---
 
-## 7. Ограничения
+## 6. Ограничения
 
 1. **Однопоточный CPU** — условие воспроизводимости, а не симуляция edge-hardware.
 2. **Генератор** — при параметрах ≥ 40% доля достижимых карт резко падает; это свойство данного генератора.
@@ -176,7 +160,7 @@ pip install torch numpy scipy tqdm matplotlib jupyter
 
 ---
 
-## 8. Ключевые источники
+## 7. Ключевые источники
 
 1. Paden, B., et al. (2016). A Survey of Motion Planning and Control Techniques for Self-Driving Urban Vehicles. *IEEE Transactions on Intelligent Vehicles*, 1(1), 33–55.
 2. Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). A Formal Basis for the Heuristic Determination of Minimum Cost Paths. *IEEE Transactions on Systems Science and Cybernetics*, 4(2), 100–107.
