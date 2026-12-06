@@ -29,15 +29,3 @@ output_data/
 *.npz
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
-*.png
-*.jpg
-*.jpeg
-*.gif
-!docs/images/
-*.bak
-*.tmp
-*.temp
-Thumbs.db
